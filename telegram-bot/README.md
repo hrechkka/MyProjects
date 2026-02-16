@@ -1,151 +1,69 @@
-# Telegram-бот для старост
+# Telegram Bot for Group Administrators
 
-Бот для автоматической пересылки писем преподавателей в темы учебной группы Telegram.
+Telegram bot for automatically forwarding teacher emails to group topics.
 
-## Быстрый старт
+## Quick Start
 
-### 1. Установка зависимостей
+### 1. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Настройка токена
+### 2. Configure Token
 
-Создайте файл `.env` в корне проекта:
+Create `.env` file:
 
 ```
-TELEGRAM_TOKEN=ваш_токен_от_BotFather
+TELEGRAM_TOKEN=your_botfather_token
 ```
 
-Чтобы получить токен:
-1. Найдите [@BotFather](https://t.me/BotFather) в Telegram
-2. Отправьте команду `/newbot`
-3. Следуйте инструкциям
-4. Скопируйте полученный токен в файл `.env`
+Get token from [@BotFather](https://t.me/BotFather) in Telegram.
 
-### 3. Запуск бота
+### 3. Run Bot
 
 ```bash
 python bot.py
 ```
 
-В терминале вы увидите:
-```
-Бот запущен. Токен загружен.
-Добавьте бота в группу и напишите /setup
-```
+## Setup
 
-## Настройка группы
+1. Add bot to Telegram group as administrator
+2. Enable Topics in group settings
+3. Send `/setup` command in group
+4. Configure email and Gmail App Password
+5. Create topics using `/topic_name` command from within each topic
 
-### Шаг 1: Добавьте бота в группу
+## Commands
 
-1. Создайте группу в Telegram или откройте существующую
-2. Добавьте бота в группу как администратора
-3. Включите темы (Topics) в настройках группы
+| Command | Description |
+|---------|-------------|
+| `/setup` | Configure group (email and password) |
+| `/topic_name` | Add topic (send from within the topic) |
+| `/add_rule email@example.com Topic_Name` | Add forwarding rule |
+| `/rules` | Show all rules |
+| `/status` | Show bot status |
+| `/help` | Show help |
 
-### Шаг 2: Настройка через команду /setup
+## How It Works
 
-В группе отправьте команду `/setup`. Бот задаст вопросы:
+- **Known teacher**: Email automatically forwarded to assigned topic
+- **New teacher**: Bot asks which topic to use, then saves the rule
 
-1. **Email для группы** - адрес, на который преподаватели будут отправлять письма
-2. **App Password** - пароль приложения от Gmail (16 символов)
+## Requirements
 
-> **Как получить App Password от Gmail:**
-> 1. Включите двухфакторную аутентификацию в Google аккаунте
-> 2. Перейдите в [Настройки аккаунта](https://myaccount.google.com/apppasswords)
-> 3. Создайте новый пароль приложения
-> 4. Скопируйте 16-символьный пароль
+- Python 3.8+
+- Gmail App Password (requires 2FA enabled)
+- Bot must be group administrator
+- Topics must be enabled in group
 
-### Шаг 3: Создание тем
-
-Для каждой темы (Химия, Математика, Физика и т.д.):
-
-1. Создайте тему в группе
-2. Зайдите в эту тему
-3. Отправьте команду `/topic_название`
-   - Например: `/topic_химия`
-   - Например: `/topic_математика`
-
-## Как это работает
-
-### Известный преподаватель
-
-Если email преподавателя уже есть в правилах:
-- Письмо **автоматически** пересылается в нужную тему
-- Никаких действий от старосты не требуется
-
-### Новый преподаватель
-
-Если письмо пришло от нового преподавателя:
-- Бот спрашивает в основном чате группы: "В какую тему отправить?"
-- Староста отвечает номером (1, 2, 3...) или названием темы
-- Бот отправляет письмо в тему и **автоматически сохраняет правило**
-
-## Команды бота
-
-| Команда | Описание |
-|---------|----------|
-| `/setup` | Начать настройку группы (запросит email и пароль) |
-| `/topic_название` | Добавить тему (отправляется **ИЗ самой темы**!) |
-| `/add_rule email@example.com Название_темы` | Быстро добавить правило без ожидания письма |
-| `/rules` | Показать все правила для этой группы |
-| `/test` | Отправить тестовое сообщение в случайную тему |
-| `/status` | Показать статус бота для этой группы |
-| `/help` | Показать справку по командам |
-
-## Структура проекта
+## Project Structure
 
 ```
 telegram-bot/
-├── bot.py              # Основной код бота
-├── bot.db              # База данных (создаётся автоматически)
-├── .env                # Токен бота (создайте сами)
-├── requirements.txt    # Зависимости Python
-├── run_bot.sh          # Скрипт для запуска
-└── README.md          # Эта инструкция
+├── bot.py              # Main bot code
+├── bot.db              # Database (auto-created)
+├── .env                # Bot token (create yourself)
+├── requirements.txt    # Python dependencies
+└── README.md
 ```
-
-## Технические детали
-
-- **Python**: 3.8 или новее
-- **База данных**: SQLite (создаётся автоматически)
-- **Проверка почты**: каждую минуту
-- **Логирование**: в консоль в реальном времени
-
-## ⚠ Важные замечания
-
-1. Бот должен быть администратором группы
-2. В группе должны быть включены темы (Topics)
-3. Команда `/topic_название` работает только из самой темы
-4. App Password от Gmail обязателен для работы с почтой
-
-## Решение проблем
-
-### Бот не отвечает на команды
-- Убедитесь, что бот добавлен в группу
-- Проверьте, что бот запущен (`python bot.py`)
-- Убедитесь, что токен в `.env` правильный
-
-### Письма не приходят
-- Проверьте App Password в настройках Gmail
-- Убедитесь, что двухфакторная аутентификация включена
-- Проверьте логи в консоли на наличие ошибок
-
-### Ошибка "Тема не найдена"
-- Убедитесь, что тема создана через `/topic_название`
-- Команда должна быть отправлена **из самой темы**
-
-## Пример использования
-
-1. Запустите бота: `python bot.py`
-2. Добавьте бота в группу "ИУ5-31Б"
-3. Отправьте `/setup` и настройте email
-4. Создайте темы: `/topic_химия`, `/topic_математика`
-5. Отправьте тестовое письмо на настроенный email
-6. Бот автоматически перешлёт письмо в нужную тему!
-
----
-
-**Создано для упрощения работы старост учебных групп** 🎓
-

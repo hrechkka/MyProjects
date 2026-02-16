@@ -1,66 +1,51 @@
-# Мои проекты
+# My Projects
 
-Репозиторий содержит несколько проектов для автоматизации работы учебных групп.
+Repository containing projects for automating student group management.
 
-## Проекты
+## Projects
 
-### 1. [Telegram-бот для старост](./telegram-bot/)
+### 1. [Telegram Bot for Group Administrators](./telegram-bot/)
 
-Бот для автоматической пересылки писем преподавателей в темы учебной группы Telegram.
+Telegram bot for automatically forwarding teacher emails to group topics.
 
-**Основные возможности:**
-- Автоматическая сортировка писем по темам группы
-- Работа с Gmail через App Password
-- Простая настройка через Telegram-команды
-
-**Быстрый старт:**
+**Quick Start:**
 ```bash
 cd telegram-bot
 pip install -r requirements.txt
-# Создайте .env файл с токеном от BotFather
+# Create .env file with BotFather token
 python bot.py
 ```
 
-[Подробная документация →](./telegram-bot/README.md)
+[Full Documentation →](./telegram-bot/README.md)
 
 ---
 
-### 2. [Автоматическое определение очереди](./очередь/)
+### 2. [Queue Assignment Algorithm](./очередь/)
 
-Проект для автоматического распределения студентов по позициям в очереди на основе их приоритетов с использованием венгерского алгоритма (Kuhn-Munkres).
+Automatic student queue assignment based on priorities using Hungarian algorithm (Kuhn-Munkres).
 
-**Основные возможности:**
-- Оптимальное распределение студентов по 31 позиции
-- Учет приоритетов для каждой позиции
-- Обработка студентов с полными и неполными данными
-
-**Быстрый старт:**
+**Quick Start:**
 ```bash
 cd очередь
 g++ -std=c++11 -o queue main.cpp
 ./queue
 ```
 
-[Подробная документация →](./очередь/README.md)
+[Full Documentation →](./очередь/README.md)
 
 ---
 
-## Структура репозитория
+## Repository Structure
 
 ```
 MyProjects/
-├── telegram-bot/          # Папка для Telegram бота
+├── telegram-bot/
 │   ├── bot.py
 │   ├── requirements.txt
-│   ├── run_bot.sh
 │   └── README.md
-├── очередь/               # Папка для проекта очереди
+├── очередь/
 │   ├── main.cpp
 │   ├── stdin.txt
 │   └── README.md
-└── README.md              # Этот файл
+└── README.md
 ```
-
----
-
-**Создано для упрощения работы старост учебных групп** 🎓

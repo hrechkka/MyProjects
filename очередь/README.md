@@ -1,80 +1,72 @@
-# Автоматическое определение очереди с помощью венгерского алгоритма
+# Queue Assignment Algorithm
 
-Проект для автоматического распределения студентов по позициям в очереди на основе их приоритетов с использованием венгерского алгоритма (Kuhn-Munkres).
+Automatic student queue assignment based on priorities using Hungarian algorithm (Kuhn-Munkres).
 
-## Описание
+## Description
 
-Данная программа решает задачу оптимального назначения студентов на позиции в очереди, максимизируя суммарный приоритет назначений. Алгоритм использует венгерский метод (алгоритм Куна-Мункреса) для нахождения оптимального паросочетания в двудольном графе.
+Optimal assignment of students to queue positions maximizing total priority. Uses Hungarian algorithm (Kuhn-Munkres) for bipartite graph matching.
 
-### Основные возможности:
-- Автоматическое распределение студентов по 31 позиции в очереди
-- Учет приоритетов студентов для каждой позиции
-- Обработка студентов с полными и неполными данными
-- Справедливое распределение при одинаковых приоритетах
+## Features
 
-## Формат входных данных
+- Assigns students to 31 queue positions
+- Considers priorities for each position
+- Handles complete and incomplete student data
+- Fair distribution for equal priorities
 
-Входной файл `stdin.txt` должен содержать:
-- Первая строка: количество студентов (n)
-- Последующие n строк: для каждого студента
-  - Фамилия Имя
-  - 31 число (приоритеты для каждой позиции от 0.1 до 1.0)
+## Input Format
 
-Пример:
+File `stdin.txt`:
+- First line: number of students (n)
+- Next n lines: for each student
+  - LastName FirstName
+  - 31 numbers (priorities 0.1 to 1.0)
+
+Example:
 ```
 31
-Иванов Иван 1.0 0.9 0.8 0.7 ...
-Петров Петр 0.5 0.6 0.7 1.0 ...
+Ivanov Ivan 1.0 0.9 0.8 0.7 ...
+Petrov Petr 0.5 0.6 0.7 1.0 ...
 ```
 
-## Компиляция и запуск
+## Build & Run
 
-### Компиляция:
 ```bash
-cd очередь
 g++ -std=c++11 -o queue main.cpp
-```
-
-### Запуск:
-```bash
 ./queue
 ```
 
-Программа читает данные из файла `stdin.txt` и записывает результат в `stdout.txt`.
+Reads from `stdin.txt`, writes to `stdout.txt`.
 
-## Алгоритм
+## Algorithm
 
-1. **Чтение данных**: Программа читает информацию о студентах и их приоритетах
-2. **Разделение студентов**: Студенты разделяются на две группы:
-   - С полными данными (все 31 приоритет указаны)
-   - С неполными данными
-3. **Венгерский алгоритм**: Для студентов с полными данными применяется алгоритм Куна-Мункреса для оптимального назначения
-4. **Заполнение оставшихся позиций**: Студенты с неполными данными назначаются на оставшиеся позиции в порядке их появления
+1. Read student data and priorities
+2. Separate students into complete and incomplete data groups
+3. Apply Hungarian algorithm for students with complete data
+4. Fill remaining positions with incomplete data students
 
-## Формат выходных данных
+## Output Format
 
-Выходной файл `stdout.txt` содержит список позиций и назначенных студентов:
+File `stdout.txt`:
 ```
-1. Иванов Иван
-2. Петров Петр
+1. Ivanov Ivan
+2. Petrov Petr
 ...
 ```
 
-## Технические детали
+## Technical Details
 
-- Язык: C++11
-- Алгоритм: Венгерский алгоритм (Kuhn-Munkres)
-- Размер очереди: 31 позиция
-- Точность вычислений: используется умножение на 100000 для высокой точности приоритетов
+- Language: C++11
+- Algorithm: Hungarian algorithm (Kuhn-Munkres)
+- Queue size: 31 positions
+- Precision: multiplied by 100000 for high priority accuracy
 
-## Структура проекта
+## Project Structure
 
 ```
 очередь/
-├── main.cpp          # Основной код программы
-├── stdin.txt         # Входные данные
-├── stdout.txt        # Выходные данные (генерируется при запуске)
-├── queue             # Исполняемый файл (генерируется при компиляции)
-└── README.md         # Эта инструкция
+├── main.cpp          # Main code
+├── stdin.txt         # Input data
+├── stdout.txt        # Output (generated)
+├── queue             # Executable (generated)
+└── README.md
 ```
-
