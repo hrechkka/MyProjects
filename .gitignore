@@ -14,11 +14,29 @@ venv/
 env/
 ENV/
 
+# Xcode
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+
+# Build files
+очередь/queue
+*.o
+*.dSYM/
+
+# Output files
+очередь/stdout.txt
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
 # IDE
 .idea/
 .vscode/
 *.swp
 *.swo
-
-
-
